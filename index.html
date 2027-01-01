@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAZY BMI Calculator — BMI, healthy weight range & category</title>
+<meta name="description" content="Calculate your Body Mass Index (BMI) in metric or imperial units, see your WHO category and healthy weight range. Runs in the browser, nothing is uploaded.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">RAZY · Health tool</p>
+  <h1>BMI Calculator</h1>
+  <p class="sub">Enter your height and weight to get your Body Mass Index, WHO category and the healthy weight range for your height. Everything runs in your browser — nothing is uploaded.</p>
+
+  <section class="card">
+    <div class="grid">
+      <div>
+        <label for="height">Height</label>
+        <div class="row">
+          <input id="height" type="number" inputmode="decimal" min="0" step="any" value="170">
+          <select id="heightUnit" aria-label="Height unit">
+            <option value="cm" selected>cm</option>
+            <option value="m">m</option>
+            <option value="in">inches</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="weight">Weight</label>
+        <div class="row">
+          <input id="weight" type="number" inputmode="decimal" min="0" step="any" value="65">
+          <select id="weightUnit" aria-label="Weight unit">
+            <option value="kg" selected>kg</option>
+            <option value="lb">lb</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <p class="error" id="error" role="alert"></p>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="big" id="bmiValue">–</div>
+      <div class="cat" id="bmiCategory">Your BMI</div>
+      <div class="gauge"><div class="marker" id="marker" style="left:0%"></div></div>
+      <div class="scale"><span>14</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div>
+      <div class="facts">
+        <div class="fact"><b id="healthyRange">–</b><span>Healthy weight range for your height</span></div>
+        <div class="fact"><b id="toHealthy">–</b><span>To reach the healthy range</span></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="copyBtn" type="button">Copy result</button>
+      <button id="resetBtn" type="button" class="ghost">Reset</button>
+    </div>
+    <p class="note">BMI is a screening measure for adults, not a diagnosis. It does not account for muscle mass, age or body composition — talk to a doctor for personal health advice.</p>
+  </section>
+
+  <footer>Built by Rishi Singh · <a href="https://www.razy.dpdns.org">RAZY</a></footer>
+</main>
+<script src="src/logic.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
